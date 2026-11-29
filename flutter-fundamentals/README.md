@@ -39,7 +39,7 @@ flutter analyze
 flutter test
 ```
 
-These are recommended commands, not results claimed for the packaged files. Existing tests may need adjustment if they assert older text or the original starter app.
+These are recommended commands, not results claimed for the packaged files.
 
 ## Learning approach
 
