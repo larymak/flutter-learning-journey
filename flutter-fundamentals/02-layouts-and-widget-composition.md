@@ -251,10 +251,6 @@ Container
 
 ## 11. Final assessment
 
-**Coding milestones:** 6/6 approved  
-**Knowledge check:** 5/5 passed  
-**Final project:** Approved through code review
-
 Final styled-app execution in Chrome was not confirmed at the time of assessment.
 
 ## 12. Key takeaways
