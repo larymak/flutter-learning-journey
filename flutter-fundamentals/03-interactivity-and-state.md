@@ -1,7 +1,6 @@
 # Lesson 03 — Interactivity and State
 
 **Stage:** 2 — Flutter Fundamentals  
-**Status:** Completed  
 **Project:** Developer Project Tracker (`hello_flutter`)
 
 ## Learning objectives

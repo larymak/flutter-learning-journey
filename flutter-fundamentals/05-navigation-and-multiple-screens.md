@@ -1,7 +1,6 @@
 # Lesson 05 — Navigation and Multiple Screens
 
 **Stage:** 2 — Flutter Fundamentals  
-**Status:** Completed  
 **Project:** Developer Portfolio App (`hello_flutter`)
 
 ## Learning objectives

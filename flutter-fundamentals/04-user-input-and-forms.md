@@ -1,7 +1,6 @@
 # Lesson 04 — User Input and Forms
 
 **Stage:** 2 — Flutter Fundamentals  
-**Status:** Completed  
 **Project:** Developer Profile Editor (`hello_flutter`)
 
 ## Learning objectives
