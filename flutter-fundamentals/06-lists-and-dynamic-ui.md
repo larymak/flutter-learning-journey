@@ -1,7 +1,6 @@
 # Lesson 06 — Lists and Dynamic UI
 
-**Stage:** 2 — Flutter Fundamentals  
-**Status:** Completed  
+**Stage:** 2 — Flutter Fundamentals
 **Project:** Dynamic Projects List in `hello_flutter`
 
 ## Learning objectives

@@ -1,7 +1,6 @@
 # Lesson 07 — Managing Lists with State
 
-**Stage:** 2 — Flutter Fundamentals  
-**Status:** Completed  
+**Stage:** 2 — Flutter Fundamentals
 **Project:** Interactive Project Manager, `hello_flutter`
 
 ## Learning objectives
