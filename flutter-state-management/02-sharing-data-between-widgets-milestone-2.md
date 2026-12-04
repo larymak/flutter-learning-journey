@@ -1,4 +1,4 @@
-# Lesson 02 — Sharing Data Between Widgets: Milestone 2
+# Lesson 02 — Sharing Data Between Widgets
 
 **Topic:** Multi-level communication, prop drilling, and proportionate state-management choices  
 **Prerequisite:** [Milestone 1 notes](02-sharing-data-between-widgets.md)  
@@ -128,11 +128,11 @@ If a count begins at `5` and is incremented three times, it changes to `6`, then
 
 ## 5. Choosing an appropriate architecture
 
-| Situation | Reasonable starting approach | Why |
-| --- | --- | --- |
-| One or two nearby consumers, few values | Constructor parameters and callbacks | Simple setup and explicit dependencies |
+| Situation                                            | Reasonable starting approach             | Why                                        |
+| ---------------------------------------------------- | ---------------------------------------- | ------------------------------------------ |
+| One or two nearby consumers, few values              | Constructor parameters and callbacks     | Simple setup and explicit dependencies     |
 | Many deeply nested consumers sharing multiple values | Evaluate a shared-state access mechanism | May reduce repetitive parameter forwarding |
-| Local state needed only by one widget | Keep it local | Avoid unnecessary sharing |
+| Local state needed only by one widget                | Keep it local                            | Avoid unnecessary sharing                  |
 
 Shared-state access does **not** mean that every widget creates its own copy of the source data. The application should still have a clear owner or source of truth. The tradeoff is between the cost of passing values explicitly and the extra setup and conceptual complexity of a shared-state mechanism.
 
