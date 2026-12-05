@@ -2,7 +2,7 @@
 
 [Concept notes](../01-local-vs-shared-state.md) · [Solution guide](../solutions/01-local-vs-shared-state.md) · [Stage 3 index](../README.md)
 
-**Instructions:** Work through each exercise before opening its solution. Write answers in a notebook or your own Dart files. The questions intentionally do not provide complete answers. For the final project, use `flutter-fundamentals/hello_flutter` and preserve all existing screens.
+**Instructions:** Work through each exercise before opening its solution. Write answers in a notebook or your own Dart files. The questions intentionally do not provide complete answers.
 
 ## Exercise 1 — Decide who owns the state
 
@@ -36,7 +36,7 @@ Create a `TaskCount` stateless widget that receives a required `int completedTas
 
 Create a stateless `AddToCartButton` with a required `VoidCallback onAdd`. Its button should call the parent's function when tapped. Then show how a parent passes an existing `_addToCart` method to it.
 
-**Acceptance criteria:** Pass the callback *reference*, not a function call; the parent remains responsible for state updates.
+**Acceptance criteria:** Pass the callback _reference_, not a function call; the parent remains responsible for state updates.
 
 [View solution for Exercise 3](../solutions/01-local-vs-shared-state.md#exercise-3--send-a-no-argument-callback-up)
 
@@ -138,13 +138,13 @@ In the existing `main.dart`, retain `MyHomePage`, `ProjectsScreen`, the develope
 
 In the directory containing your Flutter app's `pubspec.yaml`, run static analysis and start the web app. Check the following behavior:
 
-| Action | Expected behavior |
-| --- | --- |
-| Tap Open To-Do Manager | To-Do screen opens |
-| Leave search empty | Four tasks appear |
-| Search `flutter` | Two tasks appear: Practice Flutter and Build Flutter App |
-| Clear the search | All four original tasks reappear |
-| Use existing View My Projects | Existing Projects screen remains accessible |
+| Action                        | Expected behavior                                        |
+| ----------------------------- | -------------------------------------------------------- |
+| Tap Open To-Do Manager        | To-Do screen opens                                       |
+| Leave search empty            | Four tasks appear                                        |
+| Search `flutter`              | Two tasks appear: Practice Flutter and Build Flutter App |
+| Clear the search              | All four original tasks reappear                         |
+| Use existing View My Projects | Existing Projects screen remains accessible              |
 
 If the analyzer reports an informational lint, read the file path, line number, and lint rule before making a targeted change. Keep unrelated app behavior unchanged.
 
