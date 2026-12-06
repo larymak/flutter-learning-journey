@@ -27,8 +27,6 @@ ShoppingPage
 2. Explain why the button that triggers an update is not necessarily the state owner.
 3. Describe how the owner would coordinate the button and the badge.
 
-**Acceptance criteria:** Name the correct common ancestor and explain *one source of truth*, a child-triggered callback, and data passed to the display widget.
-
 [View solution to Exercise 2.1](../solutions/02-sharing-data-between-widgets-milestone-1.md#exercise-21-choose-the-state-owner)
 
 ## Exercise 2.2 — Forward data through an intermediate widget
@@ -42,8 +40,6 @@ Assume `ShoppingPage → ShoppingHeader → CartBadge`, and the header does not 
 1. Decide whether `ShoppingHeader` needs to receive `cartCount`.
 2. Explain whether it should create its own independently updated count or forward the parent's value.
 3. Explain why your approach keeps the badge consistent with the rest of the screen.
-
-**Acceptance criteria:** Clearly distinguish passing a received field from independently owning mutable state.
 
 [View solution to Exercise 2.2](../solutions/02-sharing-data-between-widgets-milestone-1.md#exercise-22-forward-data-through-an-intermediate-widget)
 
@@ -107,7 +103,7 @@ Write **only** `ProductList.build()` so it returns `AddToCartButton`, forwarding
 
 Assume `_ShoppingPageState` has a method named `_addToCart` that takes no arguments and returns `void`.
 
-Write **only** the `ProductList` instantiation for a `children` list. Provide the method *reference*, not the result of calling it.
+Write **only** the `ProductList` instantiation for a `children` list. Provide the method _reference_, not the result of calling it.
 
 [View solution to Exercise 2.4, Step 3](../solutions/02-sharing-data-between-widgets-milestone-1.md#exercise-24-step-3-provide-the-parent-callback)
 
