@@ -1,24 +1,24 @@
-# Milestone 3 — Widget Composition Exercises
+# Stage 3 — Lesson 2, Milestone 3: Exercises
 
-**Lesson:** Sharing Data Between Widgets
-
-**Topic:** Reducing Unnecessary Prop Drilling
+**Topic:** Reducing Unnecessary Prop Drilling  
+**Exercises:** 2.10–2.12  
+**Status:** Completed
 
 ## Instructions
 
-Complete the exercises in order.
+Complete the exercises before consulting the separate solutions file.
 
-Try each exercise before opening its solution.
-
-Assume the appropriate Flutter libraries are imported and any referenced child widgets have the required constructors.
+Unless stated otherwise, assume the necessary Flutter imports are available and the referenced child widgets have the specified constructor parameters.
 
 ---
 
-## Exercise 2.10 — Creating a Reusable Layout
+## Exercise 2.10 — Widget Composition
 
-### Step 1: Choose a design
+**Goal:** Build a layout that accepts reusable content.
 
-Consider the following widget hierarchy:
+### Step 1 — Architecture
+
+Given:
 
 ```text
 LearningPage
@@ -28,52 +28,34 @@ DashboardLayout
 ProfileCard
 ```
 
-`LearningPage` owns `learnerName`.
+Assume LearningPage owns `learnerName`.
 
-`DashboardLayout` only arranges content.
+Answer:
 
-`ProfileCard` displays the learner's name.
+1. Which widget should own learnerName?
+2. What should DashboardLayout receive instead of learnerName?
+3. How does this make DashboardLayout reusable?
 
-**Questions:**
+### Step 2A — Widget Declaration
 
-1. Should DashboardLayout own the learner's name?
-2. How could DashboardLayout accept content without needing a learnerName field?
-3. Why would that make DashboardLayout reusable?
+Create `DashboardLayout` with:
 
-[View solution](../solutions/02-widget-composition.md#exercise-210--creating-a-reusable-layout)
+- A `StatelessWidget` superclass.
+- A `final Widget child` field.
+- A `const` constructor.
+- `super.key`.
+- A required `this.child` parameter.
 
-### Step 2A: Declare DashboardLayout
+Only implement the declaration and constructor.
 
-Create a StatelessWidget named `DashboardLayout`.
+### Step 2B — Build Method
 
-Requirements:
+Implement `build()` so DashboardLayout returns `Padding` with:
 
-- Extend `StatelessWidget`.
-- Declare a `final Widget child` field.
-- Add a `const` constructor.
-- Accept `super.key`.
-- Require `this.child`.
+- `const EdgeInsets.all(16)`.
+- The supplied `child`.
 
-You don't need to implement `build()` yet.
-
-[View solution](../solutions/02-widget-composition.md#exercise-210--creating-a-reusable-layout)
-
-### Step 2B: Display the received widget
-
-Implement `DashboardLayout.build()`.
-
-Requirements:
-
-- Override `Widget build(BuildContext context)`.
-- Return a `Padding` widget.
-- Use `const EdgeInsets.all(16)`.
-- Pass the received child into `Padding`.
-
-Don't construct a specific card inside DashboardLayout.
-
-[View solution](../solutions/02-widget-composition.md#exercise-210--creating-a-reusable-layout)
-
-### Step 3: Connect ProfileCard
+### Step 3 — Parent Composition
 
 Assume LearningPage owns:
 
@@ -81,19 +63,17 @@ Assume LearningPage owns:
 String learnerName = 'Lary';
 ```
 
-And ProfileCard accepts a required named `learnerName` argument.
+Construct DashboardLayout with ProfileCard as its child.
 
-Construct a DashboardLayout whose child is ProfileCard.
-
-Use the parent's existing learnerName variable.
-
-[View solution](../solutions/02-widget-composition.md#exercise-210--creating-a-reusable-layout)
+Pass the parent's variable to ProfileCard rather than hardcoding a name.
 
 ---
 
 ## Exercise 2.11 — Reusing DashboardLayout
 
-### Step 1: Display ProgressCard
+**Goal:** Display different child widgets using the same reusable layout.
+
+### Step 1 — ProgressCard
 
 Assume LearningPage owns:
 
@@ -101,35 +81,36 @@ Assume LearningPage owns:
 int completedLessons = 8;
 ```
 
-ProgressCard accepts a required named `completedLessons` parameter.
+And ProgressCard requires:
+
+```dart
+required this.completedLessons
+```
 
 Construct DashboardLayout with ProgressCard as its child.
 
-Do not modify DashboardLayout or hardcode the completed lesson count.
+Pass the existing variable dynamically.
 
-[View solution](../solutions/02-widget-composition.md#exercise-211--reusing-dashboardlayout)
+### Step 2 — Two Dashboard Cards
 
-### Step 2: Display two different cards
+Inside a `Column`, write a `children` list containing:
 
-Inside a Column, create two DashboardLayout instances.
+1. DashboardLayout with ProfileCard.
+2. DashboardLayout with ProgressCard.
 
-Requirements:
+Each card must receive its appropriate parent-owned value.
 
-1. The first contains ProfileCard.
-2. The second contains ProgressCard.
-3. Both receive their current values from LearningPage.
-4. The Column contains a valid `children` list.
-5. Do not duplicate state or change the layout implementation.
+Use valid constructor nesting, brackets, and commas.
 
-[View solution](../solutions/02-widget-composition.md#exercise-211--reusing-dashboardlayout)
+Do not duplicate state or modify DashboardLayout.
 
 ---
 
-## Exercise 2.12 — Composition with Callbacks
+## Exercise 2.12 — Composition With Callbacks
 
-**In progress — solution to be added after completion.**
+**Goal:** Connect a reusable layout to a button that invokes a parent-owned callback.
 
-Assume LearningPage owns:
+Assume the parent owns:
 
 ```dart
 int completedLessons = 8;
@@ -141,26 +122,72 @@ void _completeLesson() {
 }
 ```
 
-CompleteLessonButton accepts a required `VoidCallback onComplete`.
+### Step 1 — Compose the Button
 
-### Step 1
+DashboardLayout requires a `Widget child`.
+
+CompleteLessonButton requires a `VoidCallback onComplete`.
 
 Construct DashboardLayout with CompleteLessonButton as its child.
 
-Pass the parent's `_completeLesson` method reference to `onComplete` without invoking it.
+Pass `_completeLesson` to `onComplete` without invoking it.
 
-Do not modify DashboardLayout or duplicate the shared state.
+Include the trailing comma suitable for a `children` list.
+
+### Step 2 — Implement the Button
+
+Assume the following scaffold already exists:
+
+```dart
+class CompleteLessonButton extends StatelessWidget {
+  final VoidCallback onComplete;
+
+  const CompleteLessonButton({
+    super.key,
+    required this.onComplete,
+  });
+
+  // Implement build() here.
+}
+```
+
+Implement only the `build()` method.
+
+Requirements:
+
+1. Use `@override`.
+2. Declare `Widget build(BuildContext context)`.
+3. Return `ElevatedButton`.
+4. Assign `onPressed: onComplete`.
+5. Pass the callback without invoking it.
+6. Display `const Text('Complete Lesson')`.
+7. Use valid Dart syntax.
 
 ---
 
-## Reflection questions
+## Knowledge Checks
 
-1. What responsibility belongs to a reusable layout widget?
-2. Why can a layout receive a Widget instead of several data fields?
-3. Does widget composition change the owner of shared state?
-4. Why can the same DashboardLayout display different cards?
-5. What problem can widget composition help reduce?
+1. Why does DashboardLayout not need learner-specific fields?
+2. Which widget owns the state, and which widgets display it?
+3. What is the difference between `_completeLesson` and `_completeLesson()`?
+4. What happens after two successful presses when completedLessons starts at 8?
+5. When is constructor forwarding appropriate, and when can composition simplify the widget tree?
 
-## Further practice
+## Final Assessment Topics
 
-Create another child widget, such as AchievementsCard, and display it through DashboardLayout without changing DashboardLayout's implementation.
+The final assessment contains four sections with five questions each:
+
+1. Architecture and identifying prop drilling.
+2. Flutter code reasoning.
+3. State ownership and callback tracing.
+4. Applying widget composition in a new Student Dashboard scenario.
+
+**Completion criterion:** All four sections must achieve 5/5.
+
+See the [assessment record](../02-sharing-data-milestone-3-assessment.md) for the results.
+
+## Reference Solutions
+
+[Open Exercise 2.10–2.12 solutions](../solutions/02-widget-composition.md)
+
+[Return to Milestone 3 concept notes](../02-sharing-data-between-widgets-milestone-3.md)

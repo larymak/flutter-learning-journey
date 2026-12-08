@@ -1,184 +1,130 @@
-# Lesson 02 — Sharing Data Between Widgets
+# Milestone 3 — Final Assessment and Completion Record
 
 **Stage:** 3 — State Management  
-**Scope:** Milestone 1 — Sharing values and callbacks through intermediate widgets
+**Lesson:** 2 — Sharing Data Between Widgets  
+**Milestone:** 3 — Reducing Unnecessary Prop Drilling  
+**Status:** Completed  
+**Completion date:** December 8, 2026
 
-[Practice workbook](exercises/02-sharing-data-between-widgets-milestone-1.md) · [Separate solutions](solutions/02-sharing-data-between-widgets-milestone-1.md) · [Runnable shopping cart example](solutions/02-shopping-cart-milestone-1.dart)
+## Assessment Overview
 
-## Learning objectives
+The final assessment evaluated widget composition, data ownership, callback references, state updates, and architectural decisions.
 
-By the end of this milestone, you should be able to:
+The assessment used multiple-choice questions, with guided corrections when needed.
 
-- Identify the nearest common widget that should own shared state.
-- Distinguish *owning* state from *receiving* or *forwarding* a value.
-- Pass values down two or more widget levels using required constructor arguments.
-- Forward a `VoidCallback` through an intermediate widget without invoking it.
-- Explain the sequence from a button press to an updated sibling widget.
-- Use `setState()` to update the source of truth and rebuild dependent widgets.
-- Compose the separate communication paths inside a parent `build()` method.
+Each section required a perfect final score for approval.
 
-## 1. One owner, two branches
+## Final Results
 
-A shopping screen contains two branches that need to coordinate:
+| Section    | Topic                          | Final score | Status     |
+| ---------- | ------------------------------ | ----------- | ---------- |
+| Question 1 | Architecture and Prop Drilling | 5/5         | Approved   |
+| Question 2 | Flutter Code Reasoning         | 5/5         | Approved   |
+| Question 3 | State and Callback Tracing     | 5/5         | Approved   |
+| Question 4 | Student Dashboard Architecture | 5/5         | Approved   |
+| **Total**  |                                | **20/20**   | **Passed** |
 
-```text
-ShoppingPage (owns cartCount and _addToCart)
-├── ShoppingHeader
-│   └── CartBadge (displays cartCount)
-└── ProductList
-    └── AddToCartButton (requests an update)
-```
+All sections were approved after any necessary corrections.
 
-The **AddToCartButton** triggers the action, but that does not make it the state owner. **CartBadge** displays the current count, but that does not make it the owner either. Their nearest common ancestor, **ShoppingPage**, can hold one authoritative `cartCount` and coordinate both branches.
+## Assessment Topics
 
-When choosing a state owner, ask: *Which widgets use the data? Which widget changes it? What is their nearest common ancestor?*
+### Question 1 — Architecture and Prop Drilling
 
-## 2. Passing a value down: ShoppingPage → ShoppingHeader → CartBadge
+Demonstrated understanding of:
 
-A widget receives immutable configuration through its constructor:
+- Identifying the state owner.
+- Recognizing unnecessary prop drilling.
+- Using Widget child for composition.
+- Keeping intermediate layout widgets reusable.
+- Passing values directly to the widgets that consume them.
 
-```dart
-class ShoppingHeader extends StatelessWidget {
-  final int cartCount;
+**Result:** 5/5
 
-  const ShoppingHeader({
-    super.key,
-    required this.cartCount,
-  });
+### Question 2 — Flutter Code Reasoning
 
-  @override
-  Widget build(BuildContext context) {
-    return CartBadge(cartCount: cartCount);
-  }
-}
-```
+Demonstrated understanding of:
 
-In `ShoppingPage.build()`, the parent provides the current value:
+- Passing callback references.
+- Designing reusable layout widgets.
+- Identifying callback execution responsibilities.
+- Predicting state updates.
+- Constructing composed Flutter widgets correctly.
 
-```dart
-ShoppingHeader(cartCount: cartCount),
-```
+**Result:** 5/5 after corrections.
 
-`ShoppingHeader` forwards the received value, even though it doesn't display the count itself. It does **not** create another independent mutable counter.
+### Question 3 — State and Callback Tracing
 
-`cartCount: cartCount` has two roles:
+Demonstrated understanding of:
 
-- **Left:** The child's named constructor parameter.
-- **Right:** The existing value in the surrounding widget.
+- Identifying the widget that owns mutable state.
+- Predicting updated values after repeated button presses.
+- Tracing callback execution and parent rebuilds.
+- Distinguishing layout fields from child-specific fields.
+- Preserving state ownership when replacing a layout.
 
-Inside a widget `children: [...]` list, end each element with a comma, not a semicolon. Outside a list, a standalone expression statement can end with a semicolon.
+**Result:** 5/5 after corrections.
 
-### What is prop drilling?
+### Question 4 — Student Dashboard Architecture
 
-**Prop drilling** means passing data through intermediate widgets to reach a deeper descendant. It is normal in a small tree, but extensive forwarding across many layers can become cumbersome.
+Demonstrated understanding of:
 
-## 3. Passing callback references down: ShoppingPage → ProductList → AddToCartButton
+- Recognizing state ownership in a different widget hierarchy.
+- Composing a StudentProfile inside StudentLayout.
+- Passing VoidCallback method references.
+- Predicting changes to completedCourses.
+- Identifying appropriate situations for composition.
 
-`VoidCallback` is a function type that takes **no parameters** and returns **void**.
+**Result:** 5/5 after corrections.
 
-The intermediate widget receives the callback as a constructor parameter and passes the same reference to its child:
+## Overall Milestone Record
 
-```dart
-class ProductList extends StatelessWidget {
-  final VoidCallback onAdd;
+| Activity                    | Result       |
+| --------------------------- | ------------ |
+| Exercise 2.10               | 19/19        |
+| Exercise 2.11               | 13/13        |
+| Exercise 2.12               | 13/13        |
+| Exercise requirements total | 45/45        |
+| Final assessment            | 20/20        |
+| **Milestone 3**             | **Complete** |
 
-  const ProductList({
-    super.key,
-    required this.onAdd,
-  });
+## Skills Demonstrated
 
-  @override
-  Widget build(BuildContext context) {
-    return AddToCartButton(onAdd: onAdd);
-  }
-}
-```
+- Correct widget constructor syntax.
+- Reusable StatelessWidget design.
+- Widget composition using Widget child.
+- Dynamic constructor arguments.
+- Callback forwarding and invocation.
+- Parent-owned state updates.
+- Understanding of setState and rebuild behavior.
+- Architectural separation of concerns.
 
-The parent provides its update method:
+## Future Retention Focus
 
-```dart
-ProductList(onAdd: _addToCart),
-```
+The following concepts should be revisited in future lessons:
 
-The button connects that reference to a user interaction:
+1. **State ownership:** Identify the widget that declares and updates a variable rather than the widget that merely displays it.
+2. **Layout responsibilities:** Recognize when an intermediate layout only needs a Widget child.
+3. **Callback references:** Distinguish between passing a function and invoking it.
+4. **Architecture decisions:** Choose between constructor forwarding, composition, and shared-state approaches based on actual requirements.
 
-```dart
-ElevatedButton(
-  onPressed: onAdd,
-  child: const Text('Add to Cart'),
-)
-```
+Future review should use a fresh scenario and require independent reasoning without immediately revealing the correct answer.
 
-**Passing vs. invoking:**
+## Verification Scope
 
-- `_addToCart` is a **function reference**; passing it does not execute it.
-- `_addToCart()` **calls** the function immediately.
-- The callback reference moves **downward** through constructor arguments; invoking it in a descendant causes the parent's method to run.
+The exercise and assessment results reflect reviews of submitted code snippets and answers under their stated assumptions.
 
-The intermediate `ProductList` does not need to know how the cart count is stored or updated.
+The consolidated dashboard application was not independently compiled or runtime-tested as part of this milestone.
 
-## 4. Updating parent-owned state
+## Completion Decision
 
-The parent State object owns the count and the update method:
+**Milestone 3: Approved and complete.**
 
-```dart
-int cartCount = 0;
+**Stage 3, Lesson 2: Complete.**
 
-void _addToCart() {
-  setState(() {
-    cartCount++;
-  });
-}
-```
+The next planned lesson is Provider, but it has not been started.
 
-`cartCount++` changes the stored value by one. The callback passed to `setState()` runs synchronously; Flutter marks the State object for rebuilding afterward. Child widgets can then receive refreshed constructor values.
+## Related Documentation
 
-Do not maintain separate mutable cart counts inside `AddToCartButton`, `ProductList`, `ShoppingHeader`, or `CartBadge` just to mirror the same value.
-
-## 5. The complete update sequence
-
-Assume `cartCount` starts at `2`. One button press results in this logical sequence:
-
-1. The user presses `AddToCartButton`.
-2. The button invokes the callback forwarded from `ShoppingPage` through `ProductList`.
-3. `_addToCart()` updates the parent's `cartCount` using `setState()`.
-4. Flutter rebuilds `ShoppingPage`; its `build()` passes the current count to `ShoppingHeader`.
-5. `ShoppingHeader` forwards the value to `CartBadge`, which displays it.
-
-After two presses, the count becomes `4`. The header and badge do not independently increment anything; they receive the state owner's current value.
-
-## 6. Combining both paths in the parent
-
-Within `_ShoppingPageState`, the parent can compose the two branches:
-
-```dart
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: Column(
-      children: [
-        ShoppingHeader(cartCount: cartCount),
-        ProductList(onAdd: _addToCart),
-      ],
-    ),
-  );
-}
-```
-
-The **value path** is `ShoppingPage → ShoppingHeader → CartBadge`. The **callback path** is `ShoppingPage → ProductList → AddToCartButton`. The parent connects both branches through one State object.
-
-See the [complete runnable example](solutions/02-shopping-cart-milestone-1.dart) for the surrounding widget declarations and `MaterialApp` entry point. The example uses Flutter's Material library; adjust the import to your project's supported Material package when necessary.
-
-## 7. When to use this pattern
-
-Constructor-based data and callback forwarding is well suited for a small widget hierarchy, where the relationships remain understandable. For a much larger tree, consider whether callbacks/values are being forwarded through too many unrelated widgets; later lessons introduce broader state-management approaches.
-
-## Check your understanding
-
-- Who owns `cartCount` when two sibling branches depend on it?
-- Why doesn't `ShoppingHeader` need its own mutable counter?
-- What does `final VoidCallback onAdd` mean?
-- Does forwarding `onAdd` run the function?
-- Why does the badge receive a different number only after the parent changes state and rebuilds?
-
-**Next:** Work through the [exercise workbook](exercises/02-sharing-data-between-widgets-milestone-1.md) before opening the separate solutions.
+- [Milestone 3 Concept Notes](02-sharing-data-between-widgets-milestone-3.md)
+- [Practice Exercises](exercises/02-widget-composition.md)
+- [Reference Solutions](solutions/02-widget-composition.md)
