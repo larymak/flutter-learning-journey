@@ -3,8 +3,7 @@
 **Stage:** 3 — State Management  
 **Lesson:** 2 — Sharing Data Between Widgets  
 **Milestone:** 3 — Reducing Unnecessary Prop Drilling  
-**Status:** Completed  
-**Completion date:** December 8, 2026
+**Status:** Completed
 
 ## Assessment Overview
 
