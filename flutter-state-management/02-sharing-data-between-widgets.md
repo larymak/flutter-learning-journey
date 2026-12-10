@@ -37,8 +37,6 @@ Demonstrated understanding of:
 - Keeping intermediate layout widgets reusable.
 - Passing values directly to the widgets that consume them.
 
-**Result:** 5/5
-
 ### Question 2 — Flutter Code Reasoning
 
 Demonstrated understanding of:
@@ -48,8 +46,6 @@ Demonstrated understanding of:
 - Identifying callback execution responsibilities.
 - Predicting state updates.
 - Constructing composed Flutter widgets correctly.
-
-**Result:** 5/5 after corrections.
 
 ### Question 3 — State and Callback Tracing
 
@@ -61,8 +57,6 @@ Demonstrated understanding of:
 - Distinguishing layout fields from child-specific fields.
 - Preserving state ownership when replacing a layout.
 
-**Result:** 5/5 after corrections.
-
 ### Question 4 — Student Dashboard Architecture
 
 Demonstrated understanding of:
@@ -72,8 +66,6 @@ Demonstrated understanding of:
 - Passing VoidCallback method references.
 - Predicting changes to completedCourses.
 - Identifying appropriate situations for composition.
-
-**Result:** 5/5 after corrections.
 
 ## Overall Milestone Record
 
