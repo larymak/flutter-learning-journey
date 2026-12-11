@@ -2,8 +2,7 @@
 
 **Stage:** 3 — State Management  
 **Lesson:** 2 — Sharing Data Between Widgets  
-**Milestone:** 3 — Reducing Unnecessary Prop Drilling  
-**Status:** Completed
+**Milestone:** 3 — Reducing Unnecessary Prop Drilling
 
 ## Assessment Overview
 
