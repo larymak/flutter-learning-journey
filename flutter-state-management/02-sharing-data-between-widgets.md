@@ -14,14 +14,6 @@ Each section required a perfect final score for approval.
 
 ## Final Results
 
-| Section    | Topic                          | Final score | Status     |
-| ---------- | ------------------------------ | ----------- | ---------- |
-| Question 1 | Architecture and Prop Drilling | 5/5         | Approved   |
-| Question 2 | Flutter Code Reasoning         | 5/5         | Approved   |
-| Question 3 | State and Callback Tracing     | 5/5         | Approved   |
-| Question 4 | Student Dashboard Architecture | 5/5         | Approved   |
-| **Total**  |                                | **20/20**   | **Passed** |
-
 All sections were approved after any necessary corrections.
 
 ## Assessment Topics
