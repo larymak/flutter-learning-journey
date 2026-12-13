@@ -58,17 +58,6 @@ Demonstrated understanding of:
 - Predicting changes to completedCourses.
 - Identifying appropriate situations for composition.
 
-## Overall Milestone Record
-
-| Activity                    | Result       |
-| --------------------------- | ------------ |
-| Exercise 2.10               | 19/19        |
-| Exercise 2.11               | 13/13        |
-| Exercise 2.12               | 13/13        |
-| Exercise requirements total | 45/45        |
-| Final assessment            | 20/20        |
-| **Milestone 3**             | **Complete** |
-
 ## Skills Demonstrated
 
 - Correct widget constructor syntax.
